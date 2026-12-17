@@ -120,7 +120,7 @@ if os.path.isfile(getConfigPath()):
             print("****Config file updated****")
 else:
     config = ObjDict(DEFAULT_CONFIG, default=None)
-    with open(getConfigPath(), 'w') as f:
+    with open(getConfigPath(), 'w', encoding="utf-8") as f:
         json.dump(config, f, indent=4)
 
 # 把版本升级新增的配置段补进旧配置（只补缺失项，不动你填过的值）
@@ -339,7 +339,7 @@ if args.proxy:  # parse proxy
             exit(1)
 
 # check update
-with open(getRealPath("meta.json"), "r") as f:
+with open(getRealPath("meta.json"), "r", encoding="utf-8") as f:
     try:  # some exceptions won't be caught by 'with'
         m = ObjDict(json.load(f))
         url = f"https://raw.githubusercontent.com/{m.author}/LeaderTree/{m.branch}/meta.json"
@@ -365,7 +365,7 @@ commander = Commander(proxies=proxies, speed=args.speed, end_thre=args.threshold
 cookies_path = getStatePath("cookies.json")
 cookies_loaded = False
 if save_cookies and os.path.exists(cookies_path):
-    with open(cookies_path, 'r') as f:
+    with open(cookies_path, 'r', encoding="utf-8") as f:
         raw = f.read() or '{}'
         cookies = json.loads(raw)
     with suppress(Exception):
@@ -395,7 +395,7 @@ if not cookies_loaded:
             commander.login(username, password)
         print("Login Successful\n")
         if save_cookies:
-            with open(cookies_path, 'w') as f:
+            with open(cookies_path, 'w', encoding="utf-8") as f:
                 json.dump(cookie_jar_to_list(commander.cookies), f,
                           indent=2, ensure_ascii=False)
     except Exception as e:
@@ -467,7 +467,7 @@ if args.aicourse:
 exec_list = getStatePath("execution.json")
 # fetch course list
 if args.fetch:
-    with open(exec_list, "w") as f:
+    with open(exec_list, "w", encoding="utf-8") as f:
         zhidao_ids = [{"name": c.courseName, "id": c.secret}
                       for c in commander.getZhidaoList()]
         hike_ids = [{"name": c.courseName, "id": str(
@@ -477,7 +477,7 @@ if args.fetch:
 
 # get courses from file if not specified
 if not course and os.path.isfile(exec_list):
-    with open(exec_list, "r") as f:
+    with open(exec_list, "r", encoding="utf-8") as f:
         try:
             course = [str(c["id"]) for c in json.load(f)]
         except Exception as e:

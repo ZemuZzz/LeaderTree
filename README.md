@@ -40,6 +40,15 @@
 - _Python3.10_ 及以上版本（或自行改写旧版不兼容的语法）
 - 执行 `pip install -r requirements.txt` 安装依赖
 
+> 中文 Windows 上如果 `pip install -r requirements.txt` 报
+> `UnicodeDecodeError: 'gbk' codec can't decode byte ...`，
+> 是 pip 用系统代码页（cp936）去读旧版 requirements.txt 里的 UTF-8 中文注释了。
+> 新版 requirements.txt 已经改成纯 ASCII，拉取最新代码即可；也可以手动装依赖：
+>
+> ```powershell
+> python -m pip install Pillow pycryptodome requests tiktoken "openai>=1.0"
+> ```
+
 ---
 
 ## 如何使用
@@ -489,6 +498,16 @@ glm-4v 等；api_base/api_key/model 留空会复用 `ai.openai` 里的配置）�
 **验证码窗口没弹出来 / 一直干等**
 看日志里 `启动 Chromium 失败 ... 尝试使用系统 Edge/Chrome` 之后有没有成功；
 如果两个都失败，就是 Playwright 没装好，重新 `pip install playwright` 即可。
+
+**`pip install -r requirements.txt` 报 `UnicodeDecodeError: 'gbk' codec can't decode byte ...`**
+
+中文 Windows 上 pip 会用系统代码页（cp936/GBK）读 requirements.txt，文件里有 UTF-8 中文注释就会炸。
+依赖没装上，接下来 `python main.py` 就会报 `ModuleNotFoundError: No module named 'openai'`。
+新版 requirements.txt 已改成纯 ASCII，更新代码即可；老版本直接手动装：
+
+```powershell
+python -m pip install Pillow pycryptodome requests tiktoken "openai>=1.0"
+```
 
 ### 单独调试验证码
 
